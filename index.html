@@ -6,10 +6,26 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Tablets get the computer layout: most are narrower than a laptop, so
+      // the page is laid out 1280 px wide and scaled to fit.
+      (function () {
+        var short = Math.min(screen.width, screen.height), long = Math.max(screen.width, screen.height)
+        if (short < 600 || !matchMedia("(hover: none) and (pointer: coarse)").matches) return
+        var meta = document.querySelector('meta[name="viewport"]')
+        var upright = matchMedia("(orientation: portrait)")
+        function fit() {
+          var w = upright.matches ? short : long
+          meta.content = w < 1280 ? "width=1280, initial-scale=" + w / 1280 : "width=device-width, initial-scale=1.0"
+        }
+        fit()
+        if (upright.addEventListener) upright.addEventListener("change", fit)
+      })()
+    </script>
     <title>younginkim — .obj</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <script type="module" crossorigin src="/assets/index-C7QG1GYg.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-D2xO1SZ8.css">
+    <script type="module" crossorigin src="/assets/index-C_dx9nPu.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BgUyjZE2.css">
   </head>
   <body>
     <div id="root"></div>
